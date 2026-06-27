@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+
+$gold: #d4af37;
+$ink: #2b1d0e;
+
+.stage {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('/assets/mood-food-bg.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+}
+
+.book-wrapper {
+  width: 400px;
+  height: 550px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  &.open {
+    // Moves the whole book to the right so the flipped cover stays on screen
+    transform: rotateY(-10deg) translateX(150px);
+  }
+}
+
+.book-cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+
+  transform-style: preserve-3d;
+  transition: transform 1.5s ease-in-out;
+
+  &.front {
+    background-image: url('/assets/book-cover4.png');
+    background-repeat: no-repeat, repeat, repeat;
+    background-position: center, center, center;
+    background-size: 122%, auto, auto, auto;
+
+    z-index: 10;
+    transform-origin: left;
+    backface-visibility: hidden;
+    cursor: pointer;
+
+    .seal {
+      font-size: 2rem;
+      justify-content: center;
+      padding-left: 2rem;
+    }
+
+    .magic-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      padding: 2rem 2rem 3rem 3rem;
+    }
+
+    .open & {
+      transform: rotateY(-180deg); // Flips completely over to the left
+    }
+  }
+
+  &.back {
+    background: #2c0505;
+    z-index: 1;
+    transform: translateZ(-5px); // Adds slight thickness
+  }
+}
+
+.book-page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: #fdf5e6;
+  box-shadow: inset 3px 0 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  padding: 40px;
+
+  &.left {
+    z-index: 7;
+    transform-origin: left;
+    transition: transform 1.5s ease-in-out;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+
+    .open & {
+      transform: rotateY(-170deg);
+      box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.3), 0 0 50px gold; // gold glow
+    }
+  }
+
+  &.right {
+    z-index: 7;
+    transition: box-shadow 2s ease;
+
+    .open & {
+      box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.3), 0 0 50px gold; // gold glow
+    }
+  }
+}
+
+.parchment {
+  height: 100%;
+  background-image: url('https://www.transparenttextures.com/patterns/papyros.png');
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+// Ensure the text scales correctly 
+// Left page needs rotateY(180deg) on the content because the page itself rotated -170deg and mirrored everything!
+.left-flip-fix {
+  .open & {
+    transform: rotateY(180deg);
+    // Move it slightly so it looks neat
+    padding: 10px;
+  }
+}
+
+.right-flip-fix {
+  padding: 10px;
+}
+
+/* --- TOC Left Page Content --- */
+.toc-block {
+  text-align: center;
+
+  .toc-title {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    color: $ink;
+    margin-bottom: 5px;
+  }
+
+  .toc-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: lighten($ink, 20%);
+    margin-top: 0;
+  }
+
+  .toc-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba($ink, 0.4), transparent);
+    margin: 15px 0;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+    text-align: left;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: $ink;
+    transition: 0.3s;
+
+    &:hover {
+      color: $gold;
+      transform: scale(1.05) translateX(10px);
+    }
+
+    .roman {
+      width: 30px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .dots {
+      flex: 1;
+      border-bottom: 2px dotted rgba($ink, 0.3);
+      margin: 0 10px;
+      position: relative;
+      top: -4px;
+    }
+
+    .chapter-name {
+      font-weight: bold;
+    }
+  }
+
+  .toc-hint {
+    font-family: 'Dancing Script', cursive;
+    color: $gold;
+    font-size: 18px;
+  }
+}
+
+/* --- Right Page Content --- */
+.welcome-content {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  .drop-cap-text {
+    font-family: 'Dancing Script', cursive;
+    line-height: 1.6;
+    color: $ink;
+    font-size: 26px;
+
+    .drop-cap {
+      font-size: 60px;
+      float: left;
+      line-height: 45px;
+      padding-right: 8px;
+      color: $gold;
+    }
+  }
+}
+
+.chapter-content {
+  text-align: center;
+  padding-bottom: 60px;
+
+  .chapter-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: $ink;
+    margin-bottom: 10px;
+  }
+
+  .chapter-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba($ink, 0.4), transparent);
+    margin: 15px 0 20px;
+  }
+
+  .chapter-body {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    line-height: 1.6;
+    color: $ink;
+    margin-bottom: 30px;
+
+    &.thank-you {
+      font-size: 28px;
+      color: $gold;
+    }
+  }
+}
+
+/* Forms & Buttons */
+.diary-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  .diary-input,
+  .diary-textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba($ink, 0.4);
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: $ink;
+    padding: 5px;
+    outline: none;
+    resize: none;
+
+    &::placeholder {
+      color: rgba($ink, 0.4);
+    }
+
+    &:focus {
+      border-bottom-color: $gold;
+    }
+  }
+}
+
+.go-btn {
+  background: $gold;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 15px;
+  box-shadow: 0 4px 15px rgba($gold, 0.4);
+
+  &:hover {
+    background: darken($gold, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba($gold, 0.6);
+  }
+}
+
+/* Page Thickness Block */
+.page-block {
+  position: absolute;
+  width: 95%;
+  height: 98%;
+  top: 1%;
+  left: 2%;
+  background: #d4c8b2;
+  box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  border-radius: 0 10px 10px 0;
+}
+
+/* --- Multi-Page Flip Animation --- */
+.flip-pages-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 8; // above right page (z:7), below left page flipping over
+  perspective: 2000px;
+  pointer-events: none;
+}
+
+.flip-leaf {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-origin: left;
+  background: #fdf5e6;
+  background-image: url('https://www.transparenttextures.com/patterns/papyros.png');
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  transform: rotateY(0deg);
+  opacity: 0;
+  box-shadow: inset 3px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+// 3 pages flipping one by one
+.flip-leaf-1 {
+  animation: magicFlipInner 1s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.flip-leaf-2 {
+  animation: magicFlipInner 1s cubic-bezier(0.645, 0.045, 0.355, 1) 0.1s forwards;
+}
+
+.flip-leaf-3 {
+  animation: magicFlipInner 1s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s forwards;
+}
+
+@keyframes magicFlipInner {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  50% {
+    box-shadow: inset 3px 0 10px rgba(0, 0, 0, 0.1), 10px 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  99% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(-170deg);
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fadeInText 0.5s ease-in forwards;
+}
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.quill {
+  animation: blink 1s step-end infinite;
+  display: inline-block;
+  color: $gold;
+  margin-left: 5px;
+
+  &.hidden {
+    opacity: 0;
+    animation: none;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.chapter-left-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+
+  .back-btn {
+    background: transparent;
+    color: $ink;
+    border: 1px solid rgba($ink, 0.3);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: rgba($ink, 0.05);
+      border-color: $gold;
+      color: $gold;
+    }
+  }
+}
+
+.next-page-btn {
+  position: absolute;
+  bottom: 25px;
+  right: 30px;
+  background: transparent;
+  color: $ink;
+  border: none;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    color: $gold;
+    transform: translateX(5px);
+  }
+}

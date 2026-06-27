@@ -1,0 +1,161 @@
+<div class="stage">
+  <div class="book-wrapper" [class.open]="isOpened()">
+
+    <!-- Spine -->
+    <div class="book-spine"></div>
+
+    <!-- Front Cover -->
+    <div class="book-cover front" (click)="openBook()">
+      <div class="cover-content">
+        <div class="seal"></div>
+        <p class="magic-subtitle"></p>
+      </div>
+    </div>
+
+    <!-- LEFT PAGE -->
+    <div class="book-page left">
+      <div class="parchment content-padded left-flip-fix">
+        <div class="sparkle-container"></div>
+
+        <!-- Only show Table of Contents when current chapter is 'contents' -->
+        @if (isFullyOpened() && currentChapter() === 'contents') {
+        <div class="toc-block fade-in">
+          <h2 class="toc-title">Mood Food</h2>
+          <div class="toc-rule"></div>
+          <p class="toc-sub">Table of Contents</p>
+
+          <ul class="toc-list">
+            <li class="toc-item" (click)="navigateToChapter('about')">
+              <span class="roman">I</span>
+              <span class="dots"></span>
+              <span class="chapter-name">About</span>
+            </li>
+            <li class="toc-item" (click)="navigateToChapter('feedback')">
+              <span class="roman">II</span>
+              <span class="dots"></span>
+              <span class="chapter-name">Feedback</span>
+            </li>
+            <li class="toc-item" (click)="navigateToChapter('login')">
+              <span class="roman">III</span>
+              <span class="dots"></span>
+              <span class="chapter-name">Login</span>
+            </li>
+          </ul>
+
+          <div class="toc-rule"></div>
+          <p class="toc-hint">✦ choose a chapter ✦</p>
+        </div>
+        }
+
+        <!-- Show "Back" when reading a chapter -->
+        @if (isFullyOpened() && currentChapter() !== 'contents' && currentChapter() !== 'blank') {
+        <div class="chapter-left-page fade-in">
+          <button class="back-btn" (click)="navigateToChapter('contents')">
+            ← Back to Contents
+          </button>
+          <div class="chapter-art">
+            <!-- Keeps the left page neat -->
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Animated flip pages -->
+    @if (isFlipping()) {
+    <div class="flip-pages-container">
+      <div class="flip-leaf flip-leaf-1"></div>
+      <div class="flip-leaf flip-leaf-2"></div>
+      <div class="flip-leaf flip-leaf-3"></div>
+    </div>
+    }
+
+    <!-- RIGHT PAGE -->
+    <div class="book-page right">
+      <div class="parchment content-padded right-flip-fix">
+
+        <div class="sparkle-container"></div>
+
+        <!-- Welcome state -->
+        @if (currentChapter() === 'contents' && isFullyOpened()) {
+        <div class="welcome-content fade-in">
+          <p class="drop-cap-text magic-text">
+            <span class="drop-cap">{{ displayText() ? displayText().charAt(0) : '' }}</span>{{ displayText().length > 1
+            ? displayText().substring(1) : '' }}<span class="quill" [class.hidden]="!isTyping()">|</span>
+          </p>
+        </div>
+        }
+
+        <!-- About -->
+        @if (currentChapter() === 'about') {
+        <div class="chapter-content">
+          <h3 class="chapter-heading">About</h3>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body magic-text">
+            {{ displayText() }}<span class="quill" [class.hidden]="!isTyping()">|</span>
+          </p>
+          @if(!isTyping()) {
+          <button class="go-btn fade-in" routerLink="/moods">Enter the Kitchen ✦</button>
+          }
+        </div>
+        }
+
+        <!-- Feedback -->
+        @if (currentChapter() === 'feedback') {
+        <div class="chapter-content">
+          <h3 class="chapter-heading">Reader's Notes</h3>
+          <div class="chapter-rule"></div>
+
+          @if (!feedbackSubmitted()) {
+          <p class="chapter-body magic-text">{{ displayText() }}<span class="quill"
+              [class.hidden]="!isTyping()">|</span></p>
+          @if(!isTyping() && displayText().length > 0) {
+          <div class="diary-form fade-in">
+            <input class="diary-input" type="text" [(ngModel)]="feedbackName" placeholder="Your name...">
+            <textarea class="diary-textarea" [(ngModel)]="feedbackMessage" placeholder="Your thoughts..."
+              rows="3"></textarea>
+            <button class="go-btn" (click)="submitFeedback(); $event.stopPropagation()">
+              Leave Your Mark ✦
+            </button>
+          </div>
+          }
+          }
+
+          @if (feedbackSubmitted()) {
+          <p class="chapter-body thank-you fade-in">
+            ✨ Your words are woven into our story. Thank you.
+          </p>
+          }
+        </div>
+        }
+
+        <!-- Login -->
+        @if (currentChapter() === 'login') {
+        <div class="chapter-content">
+          <h3 class="chapter-heading">Your Journey Awaits</h3>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body magic-text">
+            {{ displayText() }}<span class="quill" [class.hidden]="!isTyping()">|</span>
+          </p>
+          @if(!isTyping()) {
+          <a class="go-btn fade-in" routerLink="/login">Open the Gateway ✦</a>
+          }
+        </div>
+        }
+
+        <!-- Next Page Button -->
+        @if (nextChapterTarget && !isFlipping() && isFullyOpened() && (!isTyping() && displayText().length > 0)) {
+        <button class="next-page-btn fade-in" (click)="navigateToChapter(nextChapterTarget)">
+          Turn Page →
+        </button>
+        }
+
+      </div>
+    </div>
+
+    <!-- Thickness -->
+    <div class="page-block"></div>
+    <!-- Back Cover -->
+    <div class="book-cover back"></div>
+  </div>
+</div>

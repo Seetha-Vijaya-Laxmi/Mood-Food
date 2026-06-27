@@ -1,0 +1,111 @@
+@if (food()) {
+
+<div class="magical-container">
+
+  <!-- BACKGROUND PARTICLES -->
+  <div class="magic-particles">
+    @for (i of [1,2,3,4,5,6,7,8,9,10]; track i) {
+    <div class="particle"></div>
+    }
+  </div>
+
+  <main class="magic-window">
+
+    <!-- LEFT: THE MAGICAL ARTIFACT -->
+    <div class="artifact-side">
+      <div class="artifact-frame">
+        <div class="artifact-image" [style.background-image]="'url(' + food()?.imageUrl + ')'"></div>
+        <div class="artifact-glow"></div>
+      </div>
+
+      <div class="mood-badge-container">
+        <div class="mood-badge">
+          <span class="sparkle">✨</span>
+          <span class="mood-text">{{ food()?.mood }} Mood</span>
+          <span class="sparkle">✨</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: THE MAGICAL PARCHMENT -->
+    <div class="parchment-side">
+      <div class="parchment" (click)="nextPage()">
+
+        <header class="writing-header">
+          <h1 class="magic-writing title-writing">{{ food()?.foodName }}</h1>
+          <div class="ink-separator"></div>
+        </header>
+
+        <section class="parchment-content-wrapper" [class.page-0]="currentPage() === 0"
+          [class.page-1]="currentPage() === 1" [class.page-2]="currentPage() === 2">
+
+          @switch (currentPage()) {
+          @case (0) {
+          <div class="parchment-page info-page">
+            <div class="stats-row magic-writing fade-in-section">
+              @for (s of recipeSections().stats; track s) {
+              <span class="magic-stat">~ {{ s }} ~</span>
+              }
+            </div>
+            <div class="click-to-turn">
+              <span class="magic-arrow">➜</span> Click to see Ingredients
+            </div>
+          </div>
+          }
+
+          @case (1) {
+          <div class="parchment-page ingredients-page">
+            <div class="parchment-section fade-in-section">
+              <h3 class="section-title">🪄 Ingredients</h3>
+              <ul class="writing-list">
+                @for (i of recipeSections().ingredients; track i; let idx = $index) {
+                <li class="magic-writing" [style.--delay]="(idx * 0.1) + 's'">{{ i }}</li>
+                }
+              </ul>
+            </div>
+            <div class="click-to-turn">
+              <span class="magic-arrow">➜</span> Click for The Spell
+            </div>
+          </div>
+          }
+
+          @case (2) {
+          <div class="parchment-page instructions-page">
+            <div class="parchment-section fade-in-section">
+              <h3 class="section-title">📜 The Spell / Preparation</h3>
+              <div class="spell-steps">
+                @for (step of recipeSections().steps; track $index; let idx = $index) {
+                <div class="spell-step magic-writing" [style.--delay]="(idx * 0.2) + 's'">
+                  <span class="step-marker">{{ $index + 1 }}.</span>
+                  <p class="step-text">{{ step }}</p>
+                </div>
+                }
+              </div>
+            </div>
+            <div class="click-to-turn">
+              <span class="magic-arrow">↺</span> Click to Restart
+            </div>
+          </div>
+          }
+          }
+
+        </section>
+
+        <!-- FOOTER DECORATION -->
+        <div class="parchment-footer">
+          <div class="page-indicator">
+            <span class="dot" [class.active]="currentPage() === 0">•</span>
+            <span class="dot" [class.active]="currentPage() === 1">•</span>
+            <span class="dot" [class.active]="currentPage() === 2">•</span>
+          </div>
+          <div class="quill-decoration"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+}

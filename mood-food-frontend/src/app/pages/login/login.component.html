@@ -1,0 +1,29 @@
+<div class="stage">
+  <div class="parchment-card magical-border">
+    <div class="card-content">
+      <h2 class="title"><span class="drop-cap">E</span>nter the Realm</h2>
+      <p class="subtitle">Log in to unleash the magic</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="magic-form">
+        <div class="form-group">
+          <input type="text" formControlName="username" placeholder="Wizard Name (Username)" class="magic-input" />
+        </div>
+        <div class="form-group">
+          <input type="password" formControlName="password" placeholder="Secret Word (Password)" class="magic-input" />
+        </div>
+        
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" [disabled]="loginForm.invalid || isLoading" class="go-btn">
+          {{ isLoading ? 'Conjuring...' : 'Login' }}
+        </button>
+      </form>
+
+      <div class="footer-links">
+        <p class="to-register">New to this realm? <a routerLink="/register">Inscribe Here</a></p>
+      </div>
+    </div>
+  </div>
+</div>

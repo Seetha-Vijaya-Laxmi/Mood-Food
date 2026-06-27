@@ -1,0 +1,33 @@
+<div class="stage">
+  <div class="parchment-card magical-border">
+    <div class="card-content">
+      <h2 class="title"><span class="drop-cap">A</span>waken</h2>
+      <p class="subtitle">Join the magical realm</p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="magic-form">
+        <div class="form-group">
+          <input type="text" formControlName="username" placeholder="Choose a Wizard Name" class="magic-input" />
+        </div>
+        <div class="form-group">
+          <input type="password" formControlName="password" placeholder="Create a Secret Word" class="magic-input" />
+        </div>
+        
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <div class="success-message" *ngIf="successMessage" style="color: #4CAF50; font-family: 'Cinzel', serif; font-weight: bold; font-size: 14px;">
+          {{ successMessage }}
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid || isLoading" class="go-btn">
+          {{ isLoading ? 'Inscribing...' : 'Register' }}
+        </button>
+      </form>
+
+      <div class="footer-links">
+        <p class="to-register">Already inscribed? <a routerLink="/login">Enter Here</a></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+
+$gold: #d4af37;
+$ink: #2b1d0e;
+
+.stage {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+    url('/assets/mood-food-bg.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.parchment-card {
+  width: 400px;
+  background: #fdf5e6;
+  background-image: url('https://www.transparenttextures.com/patterns/papyros.png');
+  box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.2), 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba($ink, 0.1);
+
+  &.magical-border::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid rgba($ink, 0.3);
+    pointer-events: none;
+  }
+}
+
+.card-content {
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: $ink;
+  margin-top: 0;
+  margin-bottom: 5px;
+
+  .drop-cap {
+    font-size: 44px;
+    color: $gold;
+    font-family: 'Dancing Script', cursive;
+    line-height: 1;
+    vertical-align: bottom;
+  }
+}
+
+.subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: lighten($ink, 20%);
+  margin-bottom: 30px;
+}
+
+.magic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.form-group {
+  width: 100%;
+}
+
+.magic-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed rgba($ink, 0.4);
+  font-family: 'Arial', serif;
+  font-size: 16px;
+  color: $ink;
+  padding: 8px 5px;
+  outline: none;
+  transition: border-bottom-color 0.3s;
+
+  &::placeholder {
+    color: rgba($ink, 0.5);
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+  }
+
+  &:focus {
+    border-bottom-color: $gold;
+  }
+}
+
+.error-message {
+  color: #c9302c;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.go-btn {
+  background: $gold;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba($gold, 0.4);
+  margin-top: 10px;
+
+  &:hover:not(:disabled) {
+    background: darken($gold, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba($gold, 0.6);
+  }
+
+  &:disabled {
+    background: rgba($gold, 0.5);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.footer-links {
+  margin-top: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: $ink;
+
+  a {
+    color: $gold;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #0b0415;
+  color: #f0e6d2;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.mystical-suggestions-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0b0415 0%, #1a0f0a 100%);
+}
+
+/* MAGICAL BACKGROUND EFFECTS */
+.stars-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1.5px 1.5px at 50px 160px, #ffd700, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 80px 120px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1.5px 1.5px at 110px 210px, #ffd700, rgba(0, 0, 0, 0));
+  background-size: 200px 200px;
+  opacity: 0.3;
+  z-index: 1;
+  animation: twinkle 10s infinite alternate linear;
+}
+
+.nebula-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(147, 51, 234, 0.1), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 165, 0, 0.1), transparent 40%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-20px);
+  }
+}
+
+/* LAYOUT */
+.suggestions-layout {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* HEADER SECTION */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.title-text {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 2.5rem;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.mood-highlight {
+  background: linear-gradient(to right, #ffd700, #ffb347);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.magic-underline {
+  height: 2px;
+  width: 100px;
+  background: linear-gradient(to right, #ffd700, transparent);
+  margin-top: 10px;
+}
+
+/* FILTER TOGGLE */
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.filter-label {
+  font-size: 0.9rem;
+  font-weight: 3100;
+  letter-spacing: 1px;
+  color: #e2d1f9;
+}
+
+.magic-toggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.magic-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-sphere {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 34px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  transition: .4s;
+}
+
+.toggle-sphere:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 3px;
+  background: #ffd700;
+  border-radius: 50%;
+  transition: .4s;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+input:checked+.toggle-sphere {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+}
+
+input:checked+.toggle-sphere:before {
+  transform: translateX(24px);
+  background: #fff;
+  box-shadow: 0 0 15px #fff;
+}
+
+/* RECIPE GRID */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* RECIPE CARDS */
+.recipe-card-link {
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideUp 0.6s forwards;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.magic-recipe-card {
+  background: rgba(30, 10, 48, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+}
+
+.magic-recipe-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 215, 0, 0.2);
+  background: rgba(45, 15, 75, 0.6);
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.magic-recipe-card:hover .image-container img {
+  transform: scale(1.1);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 4, 21, 0.8), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.magic-recipe-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.view-spell {
+  padding: 10px 20px;
+  background: #ffd700;
+  color: #0b0415;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transform: translateY(10px);
+  transition: 0.4s;
+}
+
+.magic-recipe-card:hover .view-spell {
+  transform: translateY(0);
+}
+
+.card-content {
+  padding: 25px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.recipe-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.4rem;
+  margin: 0 0 15px 0;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.card-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0.4;
+  transition: 0.4s;
+}
+
+.star-icon {
+  color: #ffd700;
+  font-size: 0.8rem;
+}
+
+.line-decor {
+  height: 1px;
+  width: 40px;
+  background: #ffd700;
+}
+
+.magic-recipe-card:hover .card-decoration {
+  opacity: 1;
+  transform: scaleX(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title-text {
+    font-size: 2.2rem;
+  }
+
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}

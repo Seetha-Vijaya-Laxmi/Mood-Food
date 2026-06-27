@@ -1,0 +1,32 @@
+<div class="hero-container">
+  <!-- Magical mysterious background: glowing sparkles and dark vibes -->
+  <div class="magic-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+  <div class="overlay"></div>
+
+  <div class="content-box">
+    <div class="title-wrapper">
+      <h1 class="main-title">Cook Up Some Magic</h1>
+      <div class="sparkles">✨🌟✨</div>
+    </div>
+    <p class="subtitle">Select your mood. Find your perfect magical recipe.</p>
+
+    <div class="mood-grid">
+      @for (m of moods; track m.type) {
+      <div class="mood-card" [routerLink]="['/mood', m.type]">
+        <div class="card-glow"></div>
+        <div class="icon-circle">
+          <div class="character">{{ m.icon }}</div>
+        </div>
+        <div class="card-content">
+          <h3 class="magic-label">{{ m.title }}</h3>
+          <span class="sub-label">{{ m.text }}</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
